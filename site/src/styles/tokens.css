@@ -1,0 +1,38 @@
+/* Art direction v3: colour-field portfolio. Blue is the default theme; green is the toggle. */
+/* Sora, the friendly face from the original site. "Sora Display" maps weight 400 to the ExtraBold file so headline rules written for a single-weight display face keep working. */
+@font-face { font-family: 'Sora'; src: url('/fonts/sora-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/sora-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Sora Display'; src: url('/fonts/sora-800.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root, [data-theme='blue'] {
+  --ground: #0B1A4A;   /* deep panel */
+  --field: #2F6BFF;    /* saturated colour field (white on it: 4.8:1, large text only) */
+  --tone: #BFD0FF;     /* display type on ground (10:1) */
+  --page: #E8EEFF;     /* light page between chapters */
+  --ink: #0A1233;      /* text on page (15:1) */
+  --text: #F3F6FF;     /* text on ground */
+  --accent: #FFD166;   /* small highlights only */
+  --glass: rgb(7 14 40 / 0.86);
+}
+[data-theme='green'] {
+  --ground: #0A2A20;
+  --field: #12864F;    /* white on it: 4.6:1 */
+  --tone: #BDEBD2;
+  --page: #E6F4EC;
+  --ink: #06241A;
+  --text: #F2FBF6;
+  --accent: #FFD166;
+  --glass: rgb(5 30 22 / 0.86);
+}
+
+:root {
+  --font-display: 'Sora Display', 'Sora', system-ui, sans-serif;
+  --font-text: 'Sora', system-ui, sans-serif;
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 1rem; --s-4: 1.5rem; --s-5: 2.5rem; --s-6: 4rem; --s-7: 7rem;
+  --margin: clamp(1rem, 4vw, 3rem);
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --d-1: 150ms; --d-2: 300ms; --d-3: 600ms; --d-4: 900ms;
+}

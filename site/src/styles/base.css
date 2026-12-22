@@ -1,0 +1,74 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); }   /* no scroll-behavior: one scroll system only */
+body { background: var(--page); color: var(--ink); font-family: var(--font-text); font-size: var(--step-0); line-height: 1.5; overflow-x: clip; transition: background-color var(--d-3) var(--ease-enter); }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.chapter { min-height: 100dvh; }
+
+/* glass pill nav = the fast lane (always visible) */
+.pill { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 2px;
+  padding: 5px; border-radius: 999px; background: var(--glass); color: var(--text); font-weight: 700; font-size: 0.875rem; box-shadow: 0 8px 30px rgb(0 0 0 / 0.25); }
+.pill a, .pill button { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1rem; border-radius: 999px; text-decoration: none; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }
+.pill a:hover, .pill button:hover { background: rgb(255 255 255 / 0.1); }
+.pill a[aria-current='true'] { background: var(--tone); color: var(--ground); }
+.pill .logo { font-family: var(--font-display); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.02em; }
+.pill .dot { width: 44px; padding: 0; justify-content: center; }
+.pill .dot i { width: 22px; height: 22px; border-radius: 50%; background: var(--field); border: 3px solid var(--tone); display: block; transition: transform var(--d-2) var(--ease-enter); }
+.pill .dot:active i { transform: scale(0.85); }
+.progress { position: fixed; inset: auto 0 0 0; height: 3px; background: var(--field); transform-origin: 0 50%; transform: scaleX(var(--page-p, 0)); z-index: 30; }
+.btn { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0 0.6rem 0 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--page); color: var(--ink); }
+.btn i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ground); color: var(--text); font-style: normal; }
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5); padding-inline: 1.4rem; }
+.open { background: rgb(255 209 102 / 0.2); outline: 1px dashed var(--accent); padding: 0 0.25em; border-radius: 3px; } /* placeholder marker: removed before launch */
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* Custom dot + ring cursor (see js/cursor.js), same pattern as the reference: a thin 1px ring and a tiny dot, white with mix-blend-mode: difference so they read on any colour. Native cursor stays for text fields. */
+.cursor-dot, .cursor-ring { position: fixed; z-index: 2147483647; top: 0; left: 0; pointer-events: none; opacity: 0; mix-blend-mode: difference; will-change: transform; transition: opacity 0.2s; }
+.cursor-dot::before, .cursor-ring::before { content: ''; position: absolute; border-radius: 50%; transition: transform 0.3s var(--ease-enter), background-color 0.3s; }
+.cursor-dot::before { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
+.cursor-ring::before { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid #fff; }
+.cursor-dot.on, .cursor-ring.on { opacity: 1; }
+.cursor-dot.hide, .cursor-ring.hide { opacity: 0; }
+.cursor-ring.link::before { transform: scale(1.7); background-color: rgb(255 255 255 / 0.18); }
+.cursor-dot.link::before { transform: scale(0.6); }
+.cursor-ring.down::before { transform: scale(0.8); }
+.cursor-ring.link.down::before { transform: scale(1.4); }
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input:not([type=checkbox]):not([type=radio]):not([type=submit]), html.has-cursor textarea { cursor: text !important; }
+
+/* Phones: the pill becomes a slide-in side pane, opened by a minimal two-line button */
+.m-logo, .menu-btn, .scrim, .pill .hire { display: none; }
+@media (max-width: 720px) {
+  .m-logo { display: grid; place-items: center; position: fixed; top: 14px; left: 14px; z-index: 40; width: 46px; height: 46px; border-radius: 50%; background: var(--tone); color: var(--ground); font-family: var(--font-display); font-size: 1.05rem; text-decoration: none; box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); }
+  .menu-btn { display: block; position: fixed; top: 14px; right: 14px; z-index: 60; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; background: var(--ground); box-shadow: 0 8px 24px rgb(0 0 0 / 0.25), inset 0 0 0 1px rgb(255 255 255 / 0.14); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .menu-btn span { position: absolute; left: 14px; width: 18px; height: 2px; border-radius: 2px; background: #fff; transition: transform 0.4s var(--ease-enter), top 0.4s var(--ease-enter), width 0.3s; }
+  .menu-btn span:nth-child(1) { top: 18px; }
+  .menu-btn span:nth-child(2) { top: 26px; width: 12px; left: 20px; }
+  .menu-open .menu-btn span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+  .menu-open .menu-btn span:nth-child(2) { top: 22px; width: 18px; left: 14px; transform: rotate(-45deg); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 45; background: rgb(0 0 0 / 0.5); opacity: 0; visibility: hidden; transition: opacity 0.35s, visibility 0.35s; }
+  .menu-open .scrim { opacity: 1; visibility: visible; }
+  .menu-open { overflow: hidden; }
+
+  .pill { top: 0; bottom: 0; left: auto; right: 0; z-index: 50; width: min(82vw, 320px); transform: translateX(100%); visibility: hidden; flex-direction: column; align-items: stretch; justify-content: center; gap: 0.25rem;
+    padding: 5.5rem 1.75rem 2rem; border-radius: 1.75rem 0 0 1.75rem; background: var(--ground); box-shadow: none; font-size: 1.75rem; font-family: var(--font-display); font-weight: 400;
+    transition: transform 0.5s var(--ease-enter), visibility 0s 0.5s; }
+  .menu-open .pill { transform: none; visibility: visible; box-shadow: -20px 0 60px rgb(0 0 0 / 0.4); transition: transform 0.5s var(--ease-enter), visibility 0s; }
+  .pill a, .pill button { min-height: 3.4rem; padding-inline: 0; border-radius: 0; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+  .pill a:hover, .pill button:hover { background: none; }
+  .pill a[aria-current='true'] { background: none; color: var(--tone); }
+  .pill .logo { display: none; }
+  .pill a:not(.logo), .pill .dot { opacity: 0; transform: translateX(24px); transition: opacity 0.4s, transform 0.5s var(--ease-enter); }
+  .menu-open .pill a:not(.logo), .menu-open .pill .dot { opacity: 1; transform: none; }
+  .menu-open .pill a:nth-child(2) { transition-delay: 0.08s; } .menu-open .pill a:nth-child(3) { transition-delay: 0.13s; }
+  .menu-open .pill a:nth-child(4) { transition-delay: 0.18s; } .menu-open .pill a:nth-child(5) { transition-delay: 0.23s; } .menu-open .pill .dot { transition-delay: 0.28s; }
+  .pill a.hire { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.5rem; min-height: 3.6rem; border: 0; border-radius: 999px; background: var(--tone); color: var(--ground); font-family: var(--font-text); font-weight: 800; font-size: 1.0625rem; }
+  .pill a.hire:hover { background: var(--tone); }
+  .menu-open .pill a.hire { transition-delay: 0.28s; }
+  .menu-open .pill .dot { transition-delay: 0.33s; }
+  .pill .dot { width: auto; justify-content: flex-start; gap: 0.9rem; border-bottom: 0; font-family: var(--font-text); font-weight: 700; font-size: 0.9375rem; margin-top: 1.25rem; }
+  .pill .dot::after { content: 'Switch theme'; }
+}
